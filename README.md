@@ -29,17 +29,19 @@ The dashboard reads the local event log every five seconds. The success rate div
 
 ## Local validation
 
-On Windows with Python 3.14.4, all 10 tests in `test_security.py` passed in 3.90 seconds. They cover password checks and salting, valid, incorrect and expired codes, replay rejection, malformed input, lockout and recovery. The 30-second inactivity timeout was also observed in the desktop log.
+The original desktop build was tested on Windows with Python 3.14.4. All 10 tests in `test_security.py` passed in 3.90 seconds. They cover password checks and salting, valid, incorrect and expired codes, replay rejection, malformed input, lockout and recovery. The 30-second inactivity timeout was also observed in the desktop log.
 
-## Setup for the source checkout
+The published edition reconstructs the original lab and shares authentication logic in `security.py` between both interfaces. The screenshots show the original Windows build. The current inactivity timeout is five minutes. The ten tests plus a standalone replay check passed locally on Python 3.12. Run `python -m pytest -q` for all 11 checks.
 
-The tested Windows source is pending upload. Once present, run these commands from the repository root in CMD with Python 3.14.
+## Windows setup
+
+Run these commands from the repository root in CMD with Python 3.14.
 
 ```cmd
 python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python -m pytest test_security.py -v
+python -m pytest -v
 python register.py
 python main.py
 ```
